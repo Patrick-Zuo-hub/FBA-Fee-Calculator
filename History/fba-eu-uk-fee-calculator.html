@@ -1532,7 +1532,18 @@
 
         if (tier.bands) {
           const band = feeFromBands(tier.bands, weightInfo.shippingWeightKg);
-          if (!band || band.fees[feeColumn] == null) {
+          let amount = band?.fees[feeColumn];
+          if (tier.key === "special-oversize") {
+            if (feeColumn === "CEP") {
+              return { error: "Special oversize：德国中欧计划（CEP）栏未列出配送费，请按实际履约方案核对卖家平台报价。" };
+            }
+            if (!band && tier.incrementFees[feeColumn] != null) {
+              const lastBand = tier.bands[tier.bands.length - 1];
+              const extraKg = Math.ceil(weightInfo.shippingWeightKg - lastBand.maxWeightKg);
+              amount = lastBand.fees[feeColumn] + extraKg * tier.incrementFees[feeColumn];
+            }
+          }
+          if (amount == null) {
             return { error: "这个站点 / size tier 在 local fee 表中没有明确报价。" };
           }
           return {
@@ -1540,7 +1551,7 @@
             tableLabel: "Domestic / Local / Pan-EU fee",
             sizeKey: tier.key,
             sizeLabel: tier.label,
-            amount: round2(band.fees[feeColumn]),
+            amount: round2(amount),
             currency,
             shippingWeightKg: weightInfo.shippingWeightKg,
             dimWeightKg: weightInfo.dimWeightKg,
@@ -1588,7 +1599,7 @@
           };
         }
 
-        const baseTier = classifyEuropeStandard(input, efnStandard);
+        const baseTier = classifyEuropeStandard(input);
         if (baseTier.key === "special-oversize") {
           return { error: "EFN / Remote 表里没有 Special oversize 报价，需要人工复核。" };
         }

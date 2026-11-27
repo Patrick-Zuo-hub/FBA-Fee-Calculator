@@ -235,3 +235,34 @@ test("EU published peak metadata marks unchanged CEP large-envelope as applied",
   assert.match(markup, /using published peak fee values for this tier/);
   assert.doesNotMatch(markup, /No published peak fee for this tier/);
 });
+
+test("Special oversize uses actual weight and extends the last local band", () => {
+  const { elements, context } = loadCalculator();
+  for (const [country, weight, expected] of [
+    ["FR", 60, 50.54], ["FR", 60.1, 51.03], ["FR", 61, 51.03],
+    ["DE", 62, 52.71], ["UK", 62, 42.74], ["IT", 62, 34.12], ["ES", 62, 37.83]
+  ]) {
+    setCommonInput(elements, { origin: country, destination: country, weight });
+    elements.length.value = "180";
+    elements.width.value = "80";
+    elements.height.value = "50";
+    elements["cep-enrolled"].checked = false;
+    submit(elements);
+    assert.equal(context.__lastResultView.baseFeeAmount, expected);
+    assert.equal(context.__lastResultView.sizeLabel, "Special oversize");
+  }
+});
+
+test("Special oversize shows an unavailable quote for CEP, EFN and Remote routes", () => {
+  const { elements, context } = loadCalculator();
+  for (const [origin, destination, message] of [
+    ["DE", "DE", /中欧计划（CEP）栏未列出/],
+    ["DE", "FR", /EFN \/ Remote 表里没有 Special oversize/],
+    ["UK", "FR", /EFN \/ Remote 表里没有 Special oversize/],
+    ["FR", "UK", /EFN \/ Remote 表里没有 Special oversize/]
+  ]) {
+    setCommonInput(elements, { origin, destination, weight: 35 });
+    assert.match(submit(elements), message);
+    assert.equal(context.__lastResultView, null);
+  }
+});
