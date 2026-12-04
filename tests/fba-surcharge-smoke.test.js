@@ -155,68 +155,13 @@ test("NA sample includes surcharge by default and removes it when unchecked", ()
 });
 
 test("EU sample includes surcharge by default and removes it when unchecked", () => {
-  const { document, elements } = createDocument([
-    { id: "fee-form", name: "" },
-    { id: "result-root", name: "" },
-    { id: "result-caption", name: "" },
-    { id: "route-pill", name: "" },
-    { id: "origin", name: "origin" },
-    { id: "destination", name: "destination" },
-    { id: "example-btn", name: "" },
-    { id: "length", name: "length" },
-    { id: "width", name: "width" },
-    { id: "height", name: "height" },
-    { id: "weight", name: "weight" },
-    { id: "price", name: "price" },
-    { id: "dos30", name: "dos30" },
-    { id: "dos90", name: "dos90" },
-    { id: "fuel-logistics-surcharge", name: "fuelLogisticsSurcharge" },
-    { id: "festive-season-peak", name: "festiveSeasonPeak" },
-    { id: "pan-eu", name: "panEu" },
-    { id: "selected-category", name: "selectedCategory" },
-    { id: "low-price-special", name: "lowPriceSpecial" },
-    { id: "use-low-price", name: "useLowPrice" },
-    { id: "cep-enrolled", name: "cepEnrolled" },
-    { id: "hazmat", name: "hazmat" },
-    { id: "sipp", name: "sipp" }
-  ]);
-
-  elements["fee-form"].__elements = elements;
-  elements["fuel-logistics-surcharge"].checked = true;
-  elements["festive-season-peak"].checked = true;
-  elements["use-low-price"].checked = true;
-  elements["cep-enrolled"].checked = true;
-
-  const html = fs.readFileSync(path.join(root, "History", "fba-eu-uk-fee-calculator.html"), "utf8");
-  const context = {
-    console,
-    document,
-    window: {},
-    globalThis: {},
-    FormData: FakeFormData
-  };
-  context.globalThis = context;
-  context.window = context;
-  context.FBA_FEE_DATA = require("../History/fba-fee-data.test-wrapper.cjs");
-  context.FBA_SURCHARGE_RULES = require("../History/fba-surcharge-rules.js");
-
-  vm.runInNewContext(extractInlineScript(html), context);
-
-  elements["example-btn"].listeners.click();
-  assert.equal(elements["festive-season-peak"].checked, false);
-  const withSurchargeMarkup = elements["result-root"].innerHTML;
-  const totalWithSurcharge = parseCurrencyValue(withSurchargeMarkup, "€");
-
-  assert.match(withSurchargeMarkup, /Fuel & logistics surcharge/);
-  assert.match(withSurchargeMarkup, /2\.0%/);
-  assert.match(withSurchargeMarkup, /November 2, 2026/);
-  assert.match(withSurchargeMarkup, /\+€0\.19/);
-
-  elements["fuel-logistics-surcharge"].checked = false;
-  elements["fee-form"].listeners.submit({ preventDefault() {} });
-  const withoutSurchargeMarkup = elements["result-root"].innerHTML;
-  const totalWithoutSurcharge = parseCurrencyValue(withoutSurchargeMarkup, "€");
-
-  assert.match(withoutSurchargeMarkup, /Not applied/);
-  assert.equal(Number((totalWithSurcharge - totalWithoutSurcharge).toFixed(2)), 0.19);
+  const {elements,context}=require('./helpers/eu-calculator.cjs').loadCalculator();
+  elements['example-btn'].listeners.click();
+  assert.equal(elements['festive-season-peak'].checked,false);
+  const total=context.__lastResultView.primaryTotal;
+  assert.equal(context.__lastResultView.fuelLogistics.amount,.21);
+  assert.match(elements['result-root'].innerHTML,/\+€0\.21/);
+  elements['fuel-logistics-surcharge'].checked=false;
+  elements['fee-form'].listeners.submit({preventDefault(){}});
+  assert.equal(Number((total-context.__lastResultView.primaryTotal).toFixed(2)),.21);
 });

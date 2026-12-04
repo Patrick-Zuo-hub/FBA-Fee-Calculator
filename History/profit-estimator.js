@@ -188,7 +188,8 @@
       ["含税售价", Number(state.grossSellingPrice)],
       ["售价税额（估算）", Number(state.grossSellingPrice) - result.netSellingPrice],
       ["配送费", Number(state.fbaFee)],
-      ["销售佣金", Number(state.grossSellingPrice) * normalizePercent(state.referralRate)],
+      ["销售佣金", result.referralFee ?? Number(state.grossSellingPrice) * normalizePercent(state.referralRate)],
+      ...(result.extraFeeRows || []),
       ["采购成本", result.productCostLocal], ["头程运费", result.firstLegCostLocal]
     ].map(([label,value]) => `<div class="profit-breakdown-row"><span>${label}</span><span>${amount(value)}</span></div>`).join("") : "";
     return `
@@ -208,6 +209,7 @@
 
         <div class="profit-estimator__layout">
           <div class="profit-estimator__fields">
+            ${options.extraFieldsHtml || ""}
             <label class="profit-field">
               <span>产品目标售价（含税）</span>
               <input id="profitGrossSellingPrice" type="number" min="0" step="0.01" inputmode="decimal" value="${formatInputValue(state.grossSellingPrice)}" />
@@ -261,7 +263,7 @@
               <h3>单件利润</h3>
               <div class="profit-kpis"><div><span class="profit-result-card__label">毛利</span><strong class="profit-result-card__value" style="color:${grossProfit >= 0 ? '#389e0d' : '#cf1322'}">${valid ? amount(grossProfit) : '--'}</strong></div><div><span class="profit-result-card__label">毛利率</span>
               <strong class="profit-result-card__value">${resultValue}</strong></div></div>
-              <p class="profit-result-card__hint">基于 VAT 后售价、FBA费用、头程运费、产品成本和销售佣金比例测算。</p>
+              <p class="profit-result-card__hint">${options.explanation || "基于 VAT 后售价、FBA费用、头程运费、产品成本和销售佣金比例测算。"}</p>
               ${state.market === "MX" && valid ? `<p>实重折合 ${(Number(state.actualWeightKg) / 350).toFixed(6)} m³，本件计费 ${result.chargeableCbm.toFixed(6)} m³，头程 ¥${result.firstLegCostRmb.toFixed(2)}。毛利率按含税售价计算。</p>` : ""}
               <div class="profit-result-card__message">${resultMessage}</div>${rows}
             </div>

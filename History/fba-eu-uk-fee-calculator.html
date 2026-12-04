@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amazon EU & UK FBA Fee Calculator</title>
   <script src="./fba-fee-data.js"></script>
+  <script src="./fba-eu-2027-data.js?v=20261204"></script>
+  <script src="./fba-eu-2027.js?v=20261204"></script>
   <script src="./fba-surcharge-rules.js?v=20261117"></script>
-  <script src="./profit-estimator.js?v=20261030profit"></script>
+  <script src="./profit-estimator.js?v=20261204eu"></script>
+  <script src="./fba-eu-profit.js?v=20261204"></script>
   <script src="./fba-history.js"></script>
   <style>
     :root {
@@ -656,6 +659,15 @@
         max-width: none;
       }
     }
+    .eu-version-panel { padding:16px; border:1px solid #f1c6c4; border-radius:8px; background:#fff8f7; }
+    .eu-version-panel .toggle { margin-top:10px; }
+    .eu-options { border:1px solid #e5e7eb; border-radius:8px; padding:14px 16px; }
+    .eu-options summary { cursor:pointer; font-weight:600; }
+    .eu-options[open] summary { margin-bottom:16px; }
+    .eu-options .double, .eu-options .triple { margin-top:12px; }
+    .eu-options .tiny { margin-top:12px; }
+    .eu-profit-help { grid-column:1 / -1; color:#666; font-size:13px; line-height:1.7; }
+    [hidden] { display:none !important; }
   </style>
   <link rel="stylesheet" href="../assets/ant-legacy.css?v=20261030profit2" />
   <script defer src="../assets/ant-loader.js?v=20261030profit"></script>
@@ -664,7 +676,7 @@
   <div class="app">
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow">Amazon Rate Card 2026-02-01</div>
+        <div class="eyebrow">Amazon Europe · 2027-01-15</div>
         <h1>欧洲 + 英国 FBA 费用测算页</h1>
         <p>
           输入包装尺寸、重量、库存国和目的国，页面会自动判断产品属于哪个
@@ -690,14 +702,14 @@
           </div>
           <div class="stat-card">
             <div class="stat-label">数据来源</div>
-            <div class="stat-value">Rate Card PDF</div>
+            <div class="stat-value">Amazon 官方费率表</div>
           </div>
         </div>
         <ul class="hero-list">
           <li>同国库存 + 同国销售：按 Domestic / Local rate。</li>
           <li>欧盟跨国：默认按 EFN；勾选 Pan-EU 后改用 local fee，并判断 Pan-EU surcharge。</li>
           <li>英国与欧盟之间：按 Remote Fulfilment 规则，不混入 Pan-EU。</li>
-          <li>爱尔兰单独按 2026 rate card 中的 promotional rate 计算。</li>
+          <li>爱尔兰可选择标准价或符合资格的优惠价。</li>
         </ul>
       </aside>
     </section>
@@ -709,6 +721,13 @@
           <p>主输入尽量保持简单；只有当你想判断 low-price、低库存费或 SIPP 时，再补下面的可选开关。</p>
 
           <form id="fee-form" class="form-grid">
+            <div class="eu-version-panel">
+              <strong id="fee-version-label">2027 淡季 · 2027-01-15 起</strong>
+              <label class="toggle"><input id="festive-season-peak" name="festiveSeasonPeak" type="checkbox" />
+                <div><strong>使用 2026 旺季费用</strong><span>2026-10-15 至 2027-01-14；同时切换对应尺寸档、费率及优惠规则。</span></div>
+              </label>
+              <p id="history-version-notice" class="tiny" hidden></p>
+            </div>
             <div class="triple">
               <div class="field">
                 <label for="length">长（cm）</label>
@@ -764,7 +783,17 @@
               <p class="tiny">尺寸按最长边 × 次长边 × 最短边比较；按顺序匹配首个符合条件的层级。体积重 = 长 × 宽 × 高 ÷ 5000。Low-Price 的适用范围与重量档位请查看计算结果。</p>
             </section>
 
-            <div class="double">
+            <details class="eu-options" id="low-inventory-options">
+              <summary>泛欧低库存费估算（可选）</summary>
+              <label class="toggle"><input id="low-inventory" name="lowInventory" type="checkbox" /><div><strong>计入泛欧低库存费估算</strong><span>适用于德法意西符合条件的标准尺寸 Pan-EU 商品。</span></div></label>
+              <div class="double" data-eu-2027>
+                <div class="field"><label for="assessment-date">评估日期</label><input id="assessment-date" name="assessmentDate" type="date" min="2027-01-15" value="2027-04-01" /></div>
+                <div class="field"><label for="low-inventory-exemption">豁免状态</label><select id="low-inventory-exemption" name="lowInventoryExemption">
+                  <option value="unknown">待确认</option><option value="none">已确认无豁免</option><option value="new-seller">新专业卖家首 365 天</option><option value="new-fnsku">符合 New Selection 的新 FNSKU 首 180 天</option><option value="weekly-sales">过去 7 天德法意西合计不足 20 件</option><option value="category">符合类目或计划豁免</option>
+                </select></div>
+              </div>
+              <div class="field" id="low-inventory-new-fields" data-eu-2027><label for="low-inventory-band">4 月起收费档位（已确认或情景假设）</label><select id="low-inventory-band" name="lowInventoryBand"><option value="unknown">待确认，尚无完整实际数据</option><option value="none">不收费 / ≥28 天</option><option value="lt14">不足 14 天</option><option value="lt21">14 至不足 21 天</option><option value="lt28">21 至不足 28 天</option></select><p class="tiny">评估日前后各四周实际出货尚未形成时，只能做情景估算。这里不自动预测未来销量。</p></div>
+            <div class="double" id="low-inventory-old-fields">
               <div class="field">
                 <label for="dos30">30 天 Days of Supply（可选）</label>
                 <input id="dos30" name="dos30" type="number" min="0" step="0.1" placeholder="用于 Low-Inventory fee" />
@@ -774,6 +803,7 @@
                 <input id="dos90" name="dos90" type="number" min="0" step="0.1" placeholder="用于 Low-Inventory fee" />
               </div>
             </div>
+            </details>
 
             <div class="toggle-wrap">
               <label class="toggle">
@@ -781,14 +811,6 @@
                 <div>
                   <strong>Fuel & logistics surcharge</strong>
                   <span>默认按 2026-11-02 起的规则预估。UK / FR / DE / IT / ES / PL / SE / NL / IE / BE 会对基础 fulfilment fee 加收 2%（此前为 1.5%）。</span>
-                </div>
-              </label>
-
-              <label class="toggle">
-                <input id="festive-season-peak" name="festiveSeasonPeak" type="checkbox" />
-                <div>
-                  <strong>Festive season peak</strong>
-                  <span>按 2026-10-15 至 2027-01-14 的公开旺季 fulfilment fee 估算；未列出旺季费率的路线和尺寸档位仍按非旺季费率。</span>
                 </div>
               </label>
 
@@ -804,11 +826,11 @@
                 <input id="selected-category" name="selectedCategory" type="checkbox" />
                 <div>
                   <strong>属于 selected parcel categories</strong>
-                  <span>适用于鞋服、箱包、grocery、床垫、pet food 等 PDF 指定类目；只影响 parcel-size 产品。</span>
+                  <span>仅适用于 Amazon 认定的指定收费类目。七个包裹档按实重、每增加 100g 计费，尺寸上限独立判断。</span>
                 </div>
               </label>
 
-              <label class="toggle">
+              <label class="toggle" data-eu-legacy>
                 <input id="low-price-special" name="lowPriceSpecial" type="checkbox" />
                 <div>
                   <strong>Low-Price 的低阈值类目</strong>
@@ -820,7 +842,7 @@
                 <input id="use-low-price" name="useLowPrice" type="checkbox" checked />
                 <div>
                   <strong>如果满足 low-price，就用 low-price 作为主运费</strong>
-                  <span>结果区仍会同时展示 standard fee 和 low-price fee 的差异，方便你核对。</span>
+                  <span>2027 所有类目采用统一售价门槛；另需满足 35 × 25 × 12 cm 和实重不超过 400g。</span>
                 </div>
               </label>
 
@@ -843,14 +865,45 @@
               <label class="toggle">
                 <input id="sipp" name="sipp" type="checkbox" />
                 <div>
-                  <strong>已通过 SIPP / Ships in Product Packaging</strong>
-                  <span>非 oversize 会尝试给出 SIPP discount；如果是 oversize 且未勾选，本页会尝试加上 packaging fee。</span>
+                  <strong>本批库存已符合 SIPP 认证及生效日期要求</strong>
+                  <span>符合条件的包裹扣减 SIPP 优惠；适用大件免额外包装费。危险品和其他豁免可在下方核对。</span>
                 </div>
               </label>
             </div>
 
+            <details class="eu-options" data-eu-2027>
+              <summary>包装、泛欧与爱尔兰选项</summary>
+              <div class="double">
+                <div class="field"><label for="packaging-status">大件包装费适用状态</label><select id="packaging-status" name="packagingStatus"><option value="eligible">按适用、未认证商品估算</option><option value="exempt">已确认豁免 / 不适用</option><option value="unknown">待确认</option></select></div>
+                <div class="field"><label for="pan-eu-surcharge-status">泛欧大件附加费</label><select id="pan-eu-surcharge-status" name="panEuSurchargeStatus"><option value="unknown">待确认库存分布与豁免</option><option value="applicable">已确认应收取</option><option value="exempt">已确认豁免 / 不适用</option></select></div>
+                <div class="field"><label for="ireland-rate">爱尔兰费率方案</label><select id="ireland-rate" name="irelandRate"><option value="standard">标准价</option><option value="promotional">优惠价（已确认适用）</option></select></div>
+              </div>
+              <p class="tiny">包装费与泛欧大件附加费是不同项目。泛欧附加费按实际入仓、库存分布和豁免判断，无法只凭尺寸确定。</p>
+            </details>
+            <details class="eu-options" data-eu-2027>
+              <summary>同 ASIN 多件优惠</summary>
+              <div class="triple">
+                <div class="field"><label for="multi-unit-offer">订单优惠方式</label><select id="multi-unit-offer" name="multiUnitOffer"><option value="none">不使用</option><option value="virtual">Virtual Multi-Pack</option><option value="buy-x-get-y">Buy X, Get Y</option></select></div>
+                <div class="field"><label for="quantity">同 ASIN 购买件数</label><input id="quantity" name="quantity" type="number" min="2" step="1" value="2" /></div>
+                <div class="field"><label for="discount-percent">单件成交折扣 (%)</label><input id="discount-percent" name="discountPercent" type="number" min="0" max="99.99" step="0.01" value="5" /></div>
+              </div><p class="tiny">上方售价填写优惠前单件含税售价。符合条件且优惠至少 5% 时计算每件配送减免；利润同步采用优惠后单价。不同 ASIN、Virtual Bundles 和普通数量折扣不适用。</p>
+            </details>
+            <details class="eu-options" data-eu-2027>
+              <summary>人工核价与费用覆盖（金额均为销售站点本币 / 件）</summary>
+              <p class="tiny">留空采用自动规则。填 0 表示已核定为零；基础费覆盖不包含下面单独列出的附加费。</p>
+              <div class="double">
+                <div class="field"><label for="manual-base-fee">已核定基础配送费</label><input id="manual-base-fee" name="manualBaseFee" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label for="manual-fuel-fee">燃油附加费覆盖</label><input id="manual-fuel-fee" name="manualFuelFee" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label for="manual-sipp-discount">SIPP 每件减免</label><input id="manual-sipp-discount" name="manualSippDiscount" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label for="manual-packaging-fee">大件包装费</label><input id="manual-packaging-fee" name="manualPackagingFee" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label for="manual-multi-discount">指定类目多件减免</label><input id="manual-multi-discount" name="manualMultiDiscount" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label for="manual-pan-eu-fee">泛欧大件附加费</label><input id="manual-pan-eu-fee" name="manualPanEuFee" type="number" min="0" step="0.01" /></div>
+              </div>
+            </details>
+
             <div class="tiny">
-              页面按你提供的 PDF《Effective as of 1st February 2026》实现。未纳入本页总额的费用会单独提示，例如 storage、aged inventory、referral、prep、returns 等。
+              默认使用亚马逊 2027 官方费率附件；2026 旺季保留原规则。配送结果未计仓储、移除、退货和服务 VAT；佣金与数字服务费在利润测算中分列。
+              <a href="https://sellercentral.amazon.co.uk/help/hub/reference/external/G201411300" target="_blank" rel="noopener">官方费用变更说明</a>
             </div>
           </form>
         </section>
@@ -875,7 +928,7 @@
   <script>
     const data = window.FBA_FEE_DATA;
     const surchargeRules = window.FBA_SURCHARGE_RULES || {};
-    const profitEstimator = window.PROFIT_ESTIMATOR || {};
+    const profitEstimator = window.FBA_EU_PROFIT || window.PROFIT_ESTIMATOR || {};
     const historyApi = window.FBA_HISTORY || {};
     const countryOrder = ["UK", "DE", "FR", "IT", "ES", "NL", "SE", "PL", "BE", "IE"];
 
@@ -886,6 +939,10 @@
     const originSelect = document.getElementById("origin");
     const destinationSelect = document.getElementById("destination");
     const exampleBtn = document.getElementById("example-btn");
+
+    function currentFeeVersion() {
+      return document.getElementById("festive-season-peak").checked ? "2026-peak" : window.__legacyFeeVersion || "2027-nonpeak";
+    }
 
     function profitMarketFromCurrency(currency) {
       return currency === "GBP" ? "UK" : "EU";
@@ -898,7 +955,10 @@
 
     function createProfitState(market) {
       if (typeof profitEstimator.createProfitState === "function") {
-        return profitEstimator.createProfitState({ market }, window.__profitState);
+        const country = destinationSelect.value;
+        const cached = window.__euProfitStates && window.__euProfitStates[country];
+        const existing = window.__profitState?.country === country ? window.__profitState : cached || window.__profitState;
+        return profitEstimator.createProfitState({ market, country, feeVersion: currentFeeVersion() }, existing);
       }
       return {
         market,
@@ -928,7 +988,13 @@
         chargeableWeightKg: "profitChargeableWeightKg",
         firstLegPriceRmbPerKg: "profitFirstLegPriceRmbPerKg",
         productCostRmb: "profitProductCostRmb",
-        exchangeRate: "profitExchangeRate"
+        exchangeRate: "profitExchangeRate",
+        referralCategory: "profitReferralCategory",
+        referralMinimum: "profitReferralMinimum",
+        sellerCountry: "profitSellerCountry",
+        digitalMode: "profitDigitalMode",
+        digitalFbaBase: "profitDigitalFbaBase",
+        manualDigitalFee: "profitManualDigitalFee"
       };
 
       Object.entries(fieldMap).forEach(([key, id]) => {
@@ -936,12 +1002,18 @@
         if (!element) return;
         nextState[key] = element.value.trim() === "" ? "" : element.value.trim();
       });
-
+      if (nextState.syncedFbaFee != null && Number(nextState.fbaFee) !== nextState.syncedFbaFee) {
+        nextState.digitalFbaBase = "";
+        delete nextState.syncedFbaFee;
+      }
       window.__profitState = nextState;
+      window.__euProfitStates ||= {};
+      window.__euProfitStates[nextState.country || destinationSelect.value] = nextState;
       return nextState;
     }
 
     function buildProfitSyncSource() {
+      calculate();
       const input = getInput();
       const route = determineRoute(input);
       const market = route.mode === "unsupported"
@@ -950,6 +1022,13 @@
 
       return {
         market,
+        country: input.destination,
+        currency: data.COUNTRIES[input.destination].currency,
+        feeVersion: currentFeeVersion(),
+        complete: Boolean(window.__lastResultView && window.__lastResultView.complete !== false),
+        digitalFbaBase: window.__lastResultView?.digitalFbaBase ?? window.__lastResultView?.baseFeeAmount,
+        transactionPrice: window.__lastResultView?.transactionPrice ?? input.price,
+        syncTransactionPrice: currentFeeVersion() === "2027-nonpeak" && input.multiUnitOffer !== "none",
         fbaFee: window.__lastResultView ? window.__lastResultView.primaryTotal : null,
         lengthCm: Number.isFinite(input.length) && input.length > 0 ? input.length : null,
         widthCm: Number.isFinite(input.width) && input.width > 0 ? input.width : null,
@@ -984,12 +1063,24 @@
         "profitChargeableWeightKg",
         "profitFirstLegPriceRmbPerKg",
         "profitProductCostRmb",
-        "profitExchangeRate"
+        "profitExchangeRate",
+        "profitReferralCategory", "profitReferralMinimum", "profitSellerCountry",
+        "profitDigitalMode", "profitDigitalFbaBase", "profitManualDigitalFee"
       ].forEach((id) => {
         const element = document.getElementById(id);
         if (!element) return;
-        element.addEventListener("input", () => readProfitStateFromDom(market));
-        element.addEventListener("change", () => readProfitStateFromDom(market));
+        element.addEventListener("input", () => { readProfitStateFromDom(market); clearProfitResult(); });
+        element.addEventListener("change", () => {
+          readProfitStateFromDom(market); clearProfitResult();
+          if (["profitReferralCategory", "profitSellerCountry", "profitDigitalMode"].includes(id)) refreshProfitView();
+        });
+      });
+      const profitCountry = document.getElementById("profitCountry");
+      profitCountry?.addEventListener("change", () => {
+        const nextCountry = profitCountry.value;
+        readProfitStateFromDom(market);
+        destinationSelect.value = nextCountry;
+        invalidateFeeResult();
       });
 
       syncButton.addEventListener("click", () => {
@@ -1010,10 +1101,17 @@
       });
     }
 
+    function clearProfitResult() {
+      window.__profitResult = null;
+      document.querySelectorAll?.('.profit-result-card__value').forEach(element => { element.textContent = '--'; });
+      document.querySelectorAll?.('.profit-breakdown-row').forEach(element => { element.remove(); });
+      document.querySelectorAll?.('.profit-result-card__message').forEach(element => { element.textContent = '输入已变更，请重新计算毛利。'; });
+    }
+
     function renderEmptyState(message) {
       const market = currentProfitMarket();
-      const currency = market === "UK" ? "GBP" : "EUR";
-      const marketLabel = market === "UK" ? "英国站" : "欧盟站";
+      const currency = data.COUNTRIES[destinationSelect.value]?.currency || "EUR";
+      const marketLabel = data.COUNTRIES[destinationSelect.value]?.label || "欧洲站";
       resultRoot.className = "";
       resultRoot.innerHTML = `
         <div class="empty">${message}</div>
@@ -1140,7 +1238,23 @@
         hazmat: payload.get("hazmat") === "on",
         sipp: payload.get("sipp") === "on",
         fuelLogisticsSurcharge: payload.get("fuelLogisticsSurcharge") === "on",
-        festiveSeasonPeak: payload.get("festiveSeasonPeak") === "on"
+        festiveSeasonPeak: payload.get("festiveSeasonPeak") === "on",
+        irelandRate: payload.get("irelandRate") || "standard",
+        packagingStatus: payload.get("packagingStatus") || "eligible",
+        panEuSurchargeStatus: payload.get("panEuSurchargeStatus") || "unknown",
+        multiUnitOffer: payload.get("multiUnitOffer") || "none",
+        quantity: payload.get("quantity"),
+        discountPercent: payload.get("discountPercent"),
+        lowInventory: payload.get("lowInventory") === "on",
+        lowInventoryExemption: payload.get("lowInventoryExemption") || "unknown",
+        assessmentDate: payload.get("assessmentDate"),
+        lowInventoryBand: payload.get("lowInventoryBand") || "unknown",
+        manualBaseFee: payload.get("manualBaseFee"),
+        manualFuelFee: payload.get("manualFuelFee"),
+        manualSippDiscount: payload.get("manualSippDiscount"),
+        manualPackagingFee: payload.get("manualPackagingFee"),
+        manualMultiDiscount: payload.get("manualMultiDiscount"),
+        manualPanEuFee: payload.get("manualPanEuFee")
       };
     }
 
@@ -1218,9 +1332,26 @@
     }
 
     function renderSizeTierGuide() {
+      updateVersionControls();
       const grid = document.getElementById("size-tier-guide-grid");
       if (!grid) return;
       const input = getInput();
+      if (currentFeeVersion() === "2027-nonpeak" && window.FBA_EU_2027) {
+        const engine = window.FBA_EU_2027;
+        const match = engine.classify(input);
+        const rows = input.selectedCategory
+          ? [...engine.definitions.slice(0,4), ...engine.selected, ...engine.definitions.slice(6)]
+          : engine.definitions;
+        document.getElementById("size-tier-guide-intro").textContent = "2027 尺寸规则 · 包装后尺寸按最长、次长、最短边排列";
+        document.getElementById("size-tier-guide-status").textContent = match ? `当前层级：${match.label}` : "输入有效尺寸和重量后显示层级。";
+        grid.innerHTML = rows.map(t => {
+          const minWeight = t.key === 'standard-oversize-heavy' ? 15 : t.key === 'heavy-oversize' ? 23 : null;
+          const largeLimits = ['bulky-oversize', 'heavy-oversize'].includes(t.key) ? '最长边 ≤175 cm；长加围长 ≤360 cm<br>' : '';
+          const bulkyLimits = t.key === 'bulky-oversize' ? '最长边 >120 cm，或次长边 / 最短边 >60 cm<br>' : '';
+          return `<article class="size-tier-card${match?.key === t.key ? ' is-current' : ''}"><h4>${t.label}</h4><p>${t.maxDims ? `三边 ≤ ${t.maxDims.join(' × ')} cm<br>` : ''}${bulkyLimits}${largeLimits}${minWeight ? `实重 >${minWeight} kg 且 ` : ''}${Number.isFinite(t.maxUnitWeightKg) ? `实重 ≤ ${t.maxUnitWeightKg} kg<br>` : '实重 >31.5kg，或最长边 >175cm，或长加围长 >360cm<br>'}${t.maxDimWeightKg ? `体积重 ≤ ${t.maxDimWeightKg} kg<br>` : ''}${t.shippingWeight === 'unit' ? '按实重计费' : '取实重与体积重较大值'}</p></article>`;
+        }).join('');
+        return;
+      }
       const route = determineRoute(input);
       const ireland = route.mode.startsWith("ie_");
       const local = route.mode === "local";
@@ -1654,6 +1785,9 @@
     }
 
     function computeLowPrice(input, route) {
+      if (input.weightKg > .4 || !fitsDims(sortedDims(input.length, input.width, input.height), [35,25,12])) {
+        return { eligible: false, reason: "Low-price 资格要求实重不超过 400g，尺寸不超过 35 × 25 × 12 cm。" };
+      }
       if (input.price == null) {
         return { eligible: false, reason: "未输入售价，所以无法判断 low-price 资格。" };
       }
@@ -1805,6 +1939,7 @@
     }
 
     function maybeAddLowInventoryFee(input, route, primaryFee, usingLowPrice, breakdown) {
+      if (!input.lowInventory) return;
       if (usingLowPrice) return;
       if (route.mode !== "local" || !input.panEu) return;
       if (!["DE", "FR", "IT", "ES"].includes(input.destination)) return;
@@ -1909,7 +2044,7 @@
       resultRoot.innerHTML = `
         <div class="summary-grid">
           <div class="summary-card">
-            <div class="label">主运费</div>
+            <div class="label">${view.complete === false ? "已知费用小计" : "单件配送费用（估算）"}</div>
             <span class="value">${money(view.primaryTotal, view.currency)}</span>
             <div class="sub">${view.primaryLabel}</div>
           </div>
@@ -1942,7 +2077,7 @@
                 <strong>${view.festiveSeasonPeak.label}</strong>
                 <span>${view.festiveSeasonPeak.detail}</span>
               </div>
-              <div class="amount">${view.festiveSeasonPeak.enabled ? (view.festiveSeasonPeak.applied ? "Applied" : "Not applied") : "Not applied"}</div>
+              <div class="amount">${view.version === "2027-nonpeak" ? "2027 淡季" : view.festiveSeasonPeak.enabled ? (view.festiveSeasonPeak.applied ? "Applied" : "Not applied") : "2026 历史规则"}</div>
             </div>
             <div class="row">
               <div>
@@ -1978,14 +2113,68 @@
     }
 
     function restoreHistoryRecord(record) {
-      (record.inputs && record.inputs.fields || []).forEach((saved) => {
+      const savedFields = record.inputs?.fields || [];
+      [...defaultFeeFields, ...savedFields].forEach((saved) => {
         const element = form.elements.namedItem(saved.name);
         if (!element) return;
         if (saved.type === "checkbox") element.checked = Boolean(saved.checked);
         else element.value = saved.value;
       });
+      if (!savedFields.some(field => field.name === "lowInventory")) {
+        document.getElementById("low-inventory").checked = savedFields.some(field => ["dos30", "dos90"].includes(field.name) && field.value !== "");
+      }
+      const version = record.inputs?.feeVersion || (document.getElementById("festive-season-peak").checked ? "2026-peak" : "2026-nonpeak");
+      window.__legacyFeeVersion = version === "2026-nonpeak" ? version : null;
+      document.getElementById("festive-season-peak").checked = version === "2026-peak";
+      if (record.inputs?.profitState) window.__profitState = record.inputs.profitState;
+      window.__profitResult = null;
       document.getElementById("history-note").value = record.note || "";
       calculate();
+      const notice = document.getElementById("history-version-notice");
+      if (notice) {
+        notice.hidden = false;
+        notice.textContent = `已恢复 ${version} 历史规则。原记录费用 ${record.resultSummary?.totalFeeLabel || record.resultSummary?.totalFee || '未保存'}。修改参数或重新提交后按上方所选版本计算。`;
+      }
+    }
+
+    function saveEuHistory(input, view) {
+      if (!historyManager || typeof historyApi.createHistoryRecord !== "function" || view.complete === false) return;
+      historyManager.saveRecord(historyApi.createHistoryRecord({
+        note: document.getElementById("history-note").value.trim(),
+        inputs: {fields: historyInputs(), feeVersion: view.version || currentFeeVersion(), profitState: window.__profitState},
+        resultSummary: {totalFee: view.primaryTotal, totalFeeLabel: `${view.currency} ${view.primaryTotal.toFixed(2)} · ${view.version || currentFeeVersion()}`,
+          dimensionsLabel: `${input.length} × ${input.width} × ${input.height} cm`}
+      }));
+      historyDrawer?.refresh();
+    }
+
+    function updateVersionControls() {
+      const version = currentFeeVersion(), modern = version === "2027-nonpeak";
+      const label = document.getElementById("fee-version-label");
+      if (label) label.textContent = modern ? "2027 淡季 · 2027-01-15 起" : version === "2026-peak" ? "2026 旺季 · 2026-10-15 至 2027-01-14" : "2026 淡季 · 历史记录";
+      document.querySelectorAll?.('[data-eu-2027]').forEach(e => {e.hidden = !modern;});
+      document.querySelectorAll?.('[data-eu-legacy]').forEach(e => {e.hidden = modern;});
+      const oldFields = document.getElementById("low-inventory-old-fields");
+      const newFields = document.getElementById("low-inventory-new-fields");
+      const newAssessment = modern && (document.getElementById("assessment-date")?.value || '2027-04-01') >= '2027-04-01';
+      if (oldFields) oldFields.hidden = newAssessment;
+      if (newFields) newFields.hidden = !newAssessment;
+    }
+
+    function invalidateFeeResult() {
+      window.__legacyFeeVersion = null;
+      window.__lastResultView = null;
+      window.__profitResult = null;
+      if (window.__profitState?.syncedFbaFee != null) {
+        window.__profitState.fbaFee = "";
+        window.__profitState.digitalFbaBase = "";
+        delete window.__profitState.syncedFbaFee;
+      }
+      const notice = document.getElementById("history-version-notice");
+      if (notice) notice.hidden = true;
+      renderSizeTierGuide();
+      routePill.hidden = true;
+      renderEmptyState("参数已变更，请重新计算，或在利润页点击同步自 FBA。");
     }
 
     const historyManager = typeof historyApi.createHistoryManager === "function"
@@ -1994,8 +2183,30 @@
     let historyDrawer = null;
 
     function calculate({ saveHistory = false } = {}) {
+      window.__profitResult = null;
       renderSizeTierGuide();
       const input = getInput();
+      if (!input.festiveSeasonPeak && !window.__legacyFeeVersion) {
+        if (!window.FBA_EU_2027) {
+          window.__lastResultView = null;
+          renderEmptyState("2027 费率未成功加载，请刷新页面后再计算。");
+          return;
+        }
+        const view = window.FBA_EU_2027.calculate(input);
+        if (view.error) {
+          window.__lastResultView = null;
+          renderEmptyState(view.error);
+          routePill.hidden = true;
+          return;
+        }
+        window.__lastResultView = view;
+        resultCaption.textContent = `${view.route.label} · ${view.currency} · 2027 淡季`;
+        routePill.hidden = false;
+        routePill.textContent = view.route.label;
+        renderResults(view);
+        if (saveHistory) saveEuHistory(input, view);
+        return;
+      }
       const dimsValid = [input.length, input.width, input.height, input.weightKg].every((value) => Number.isFinite(value) && value > 0);
       if (!dimsValid) {
         window.__lastResultView = null;
@@ -2112,6 +2323,8 @@
       routePill.textContent = route.label;
 
       window.__lastResultView = {
+        version: currentFeeVersion(),
+        complete: true,
         currency: route.currency,
         primaryTotal: total,
         primaryLabel: usingLowPrice ? "已使用 low-price 作为主运费" : "已使用 standard / local / EFN / remote 作为主运费",
@@ -2135,26 +2348,23 @@
         ]
       };
       renderResults(window.__lastResultView);
-      if (saveHistory && historyManager && typeof historyApi.createHistoryRecord === "function") {
-        historyManager.saveRecord(historyApi.createHistoryRecord({
-          note: document.getElementById("history-note").value.trim(),
-          inputs: { fields: historyInputs() },
-          resultSummary: {
-            totalFee: total,
-            totalFeeLabel: `${route.currency} ${total.toFixed(2)}`,
-            dimensionsLabel: `${input.length} × ${input.width} × ${input.height} cm`
-          }
-        }));
-        if (historyDrawer) historyDrawer.refresh();
-      }
+      if (saveHistory) saveEuHistory(input, window.__lastResultView);
     }
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      window.__legacyFeeVersion = null;
+      const notice = document.getElementById("history-version-notice");
+      if (notice) notice.hidden = true;
       calculate({ saveHistory: true });
     });
 
     exampleBtn.addEventListener("click", () => {
+      defaultFeeFields.forEach(saved => {
+        const element = form.elements.namedItem(saved.name);
+        if (saved.type === "checkbox") element.checked = saved.checked;
+        else element.value = saved.value;
+      });
       document.getElementById("length").value = "58";
       document.getElementById("width").value = "40";
       document.getElementById("height").value = "30";
@@ -2173,13 +2383,16 @@
       document.getElementById("sipp").checked = false;
       document.getElementById("fuel-logistics-surcharge").checked = true;
       document.getElementById("festive-season-peak").checked = false;
+      window.__legacyFeeVersion = null;
+      if (document.getElementById("pan-eu-surcharge-status")) document.getElementById("pan-eu-surcharge-status").value = "applicable";
       calculate();
     });
 
-    form.addEventListener("input", renderSizeTierGuide);
-    form.addEventListener("change", renderSizeTierGuide);
+    form.addEventListener("input", invalidateFeeResult);
+    form.addEventListener("change", invalidateFeeResult);
 
     populateCountries();
+    const defaultFeeFields = historyInputs();
     renderSizeTierGuide();
     renderEmptyState("请先输入合法的尺寸和重量。");
     if (historyManager && typeof historyApi.mountHistoryDrawer === "function") {

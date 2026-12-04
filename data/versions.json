@@ -9,8 +9,8 @@
   "eu-uk": {
     "name": "Amazon EU & UK",
     "route": "/eu-uk/",
-    "updatedAt": "2026-11-17",
-    "status": "Fuel & logistics surcharge: 2% effective November 2, 2026; festive season peak toggle available.",
+    "updatedAt": "2026-12-04",
+    "status": "2027 non-peak default / 2026 peak toggle; ten-country fees and profit estimates",
     "coverage": "UK / FR / DE / IT / ES / PL / SE / NL / IE / BE"
   },
   "walmart": {
@@ -21,6 +21,12 @@
     "coverage": "Walmart US"
   },
   "homepageUpdates": [
+    {
+      "date": "2026-12-04",
+      "module": "eu-uk",
+      "title": "Europe 2027 fees and profit estimates",
+      "summary": "Ten countries now default to 2027 non-peak fees, with a 2026 peak toggle, revised size tiers, SIPP and multi-unit discounts, and country-specific profit estimates."
+    },
     {
       "date": "2026-11-17",
       "module": "eu-uk",
@@ -71,6 +77,12 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-04",
+      "module": "eu-uk",
+      "title": "Europe 2027 fees and profit estimates",
+      "summary": "Ten countries now default to 2027 non-peak fees, with a 2026 peak toggle, revised size tiers, SIPP and multi-unit discounts, and country-specific profit estimates."
+    },
     {
       "date": "2026-11-17",
       "module": "eu-uk",
