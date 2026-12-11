@@ -58,8 +58,25 @@ test('all four bulky tiers apply packaging by dimensional weight',()=>{
 test('published examples verify weight increments and category formulas',()=>{
   assert.equal(calc({lengthIn:12.6,widthIn:6.6,heightIn:5.5,unitWeightLb:3.35,price:20}).b.amount,7.32);
   assert.equal(calc({lengthIn:12.6,widthIn:6.6,heightIn:5.5,unitWeightLb:3.35,price:20,category:'apparel'}).b.amount,7.23);
-  const tv=calc({lengthIn:65,widthIn:20,heightIn:7,unitWeightLb:62,price:100});assert.equal(tv.t.key,'medium_oversize');assert.equal(tv.b.amount,36.55);
+  const tv=calc({lengthIn:65,widthIn:20,heightIn:7,unitWeightLb:62,price:100});assert.equal(tv.t.key,'medium_oversize');assert.equal(tv.b.amount,37.56);
   const heavy=calc({lengthIn:30,widthIn:10,heightIn:5,unitWeightLb:151,price:100});assert.equal(heavy.t.key,'special_oversize_heavy');assert.equal(heavy.b.amount,191.28);
+});
+test('2027 default uses the corrected US oversize rates for each category and price band', () => {
+  // Official corrected card. These items round up to 47, 66, and 81 lb respectively.
+  const tiers = [
+    ['small_oversize', 46.2, [[32.27, 33.05], [32.27, 33.05], [34.41, 35.20]]],
+    ['medium_oversize', 65.2, [[36.79, 37.56], [36.79, 37.56], [40.05, 40.82]]],
+    ['large_oversize', 80.2, [[45.16, 45.94], [45.16, 45.94], [52.40, 53.18]]]
+  ];
+  for (const [tier, weight, fees] of tiers) {
+    ['non_apparel', 'apparel', 'dangerous_goods'].forEach((category, index) => {
+      for (const price of [9.99, 10, 50.01]) {
+        const result = calc({lengthIn: 60, widthIn: 5, heightIn: 2, unitWeightLb: weight, price, category});
+        assert.equal(result.t.key, tier);
+        assert.equal(result.b.amount, fees[index][price < 10 ? 0 : 1], `${tier}, ${category}, $${price}`);
+      }
+    });
+  }
 });
 test('handling boundaries distinguish exact 4, 25 and 43 inches',()=>{
   for(const [dims,flat,overhang] of [[[60,25,3.99],8.4,0],[[60,25,4],0,0],[[70,43,3],10.48,0],[[70,43.01,3],10.48,3.45]]) {

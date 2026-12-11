@@ -601,27 +601,27 @@
           "stepLb": 1
         },
         "small_oversize": {
-          "under10": 13.44,
-          "band10to50": 14.22,
-          "over50": 14.22,
-          "increment": 0.28,
+          "under10": 29.97,
+          "band10to50": 30.75,
+          "over50": 30.75,
+          "increment": 0.05,
           "thresholdLb": 1,
           "stepLb": 1
         },
         "medium_oversize": {
-          "under10": 27.36,
-          "band10to50": 28.15,
-          "over50": 28.15,
-          "increment": 0.56,
+          "under10": 32.44,
+          "band10to50": 33.21,
+          "over50": 33.21,
+          "increment": 0.29,
           "thresholdLb": 51,
           "stepLb": 1
         },
         "large_oversize": {
-          "under10": 37.97,
-          "band10to50": 38.75,
-          "over50": 38.75,
-          "increment": 0.68,
-          "thresholdLb": 51,
+          "under10": 37.96,
+          "band10to50": 38.74,
+          "over50": 38.74,
+          "increment": 0.72,
+          "thresholdLb": 71,
           "stepLb": 1
         },
         "long_oversize": {
@@ -717,27 +717,27 @@
           "stepLb": 1
         },
         "small_oversize": {
-          "under10": 13.44,
-          "band10to50": 14.22,
-          "over50": 14.22,
-          "increment": 0.28,
+          "under10": 29.97,
+          "band10to50": 30.75,
+          "over50": 30.75,
+          "increment": 0.05,
           "thresholdLb": 1,
           "stepLb": 1
         },
         "medium_oversize": {
-          "under10": 27.36,
-          "band10to50": 28.15,
-          "over50": 28.15,
-          "increment": 0.56,
+          "under10": 32.44,
+          "band10to50": 33.21,
+          "over50": 33.21,
+          "increment": 0.29,
           "thresholdLb": 51,
           "stepLb": 1
         },
         "large_oversize": {
-          "under10": 37.97,
-          "band10to50": 38.75,
-          "over50": 38.75,
-          "increment": 0.68,
-          "thresholdLb": 51,
+          "under10": 37.96,
+          "band10to50": 38.74,
+          "over50": 38.74,
+          "increment": 0.72,
+          "thresholdLb": 71,
           "stepLb": 1
         },
         "long_oversize": {
@@ -833,27 +833,27 @@
           "stepLb": 1
         },
         "small_oversize": {
-          "under10": 15.58,
-          "band10to50": 16.36,
-          "over50": 16.36,
-          "increment": 0.28,
+          "under10": 32.11,
+          "band10to50": 32.90,
+          "over50": 32.90,
+          "increment": 0.05,
           "thresholdLb": 1,
           "stepLb": 1
         },
         "medium_oversize": {
-          "under10": 30.62,
-          "band10to50": 31.4,
-          "over50": 31.4,
-          "increment": 0.56,
+          "under10": 35.70,
+          "band10to50": 36.47,
+          "over50": 36.47,
+          "increment": 0.29,
           "thresholdLb": 51,
           "stepLb": 1
         },
         "large_oversize": {
-          "under10": 45.21,
-          "band10to50": 45.99,
-          "over50": 45.99,
-          "increment": 0.68,
-          "thresholdLb": 51,
+          "under10": 45.20,
+          "band10to50": 45.98,
+          "over50": 45.98,
+          "increment": 0.72,
+          "thresholdLb": 71,
           "stepLb": 1
         },
         "long_oversize": {
@@ -2685,7 +2685,7 @@
     const ca = dom.market.value === "CA";
     const peak = dom.peakFulfillmentFees.checked;
     const setText = (id, text) => { const e = document.getElementById(id); if (e) e.textContent = text; };
-    setText("peak-mode-hint", ca ? "不勾选：2027/1/15起加拿大非旺季。勾选：2026/10/15–2027/1/14旺季；判档和费率同步切换。" : us ? "不勾选：2027/1/15–10/14 非旺季。勾选：2026/10/15–2027/1/14 旺季；尺寸档位和附加费同步切换。" : "MX 保持原费率。");
+    setText("peak-mode-hint", ca ? "不勾选：2027/1/15起加拿大非旺季。勾选：2026/10/15–2027/1/14旺季；判档和费率同步切换。" : us ? "不勾选：2027/1/15 起按修正费率测算。亚马逊实际从 2/17 起对 Small / Medium Oversize 收取修正费率。勾选：2026/10/15–2027/1/14 旺季；尺寸档位和附加费同步切换。" : "MX 保持原费率。");
     setText("long-dos-label", peak ? "Long-term historical DOS（90天）" : "评估日前28天 DOS（2027/2/1起）");
     setText("short-dos-label", peak ? "Short-term historical DOS（30天）" : "评估日后28天 DOS（实际或预测）");
     setText("new-fba-label", peak ? "New-to-FBA 前180天且符合 New Selection" : "New-to-FBA 前120天／首200件且符合 New Selection");

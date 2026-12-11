@@ -15,7 +15,7 @@ test("NA route uses the shared shell", () => {
   assert.match(naPage, /<body[^>]*data-route="na">/);
   assert.match(naPage, /<link rel="stylesheet" href="\/assets\/site\.css" \/>/);
   assert.match(naPage, /<script defer src="\/assets\/site\.js"><\/script>/);
-  assert.match(naPage, /<iframe[^>]*src="\/History\/fba-us-local-fee-calculator\.html"/);
+  assert.match(naPage, /<iframe[^>]*src="\/History\/fba-us-local-fee-calculator\.html\?v=20261211"/);
   assert.match(naPage, /<iframe[^>]*title="Amazon NA FBA Fee Calculator"/);
 });
 
