@@ -1,0 +1,347 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,BRAND_ICON"><title>全球配送费</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f2f2f7;color:#17171a;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--accent:#006ee6;--line:#e5e5ea;--gray:#696970}
+main{max-width:1040px;padding:0 32px;margin:auto}header,section,.row,.units,button,summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:84px;border-bottom:1px solid #dddfea;margin-bottom:clamp(24px,7vh,80px)}
+b.brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.6px}
+em{font:600 11px sans-serif;letter-spacing:1px;color:var(--accent);background:#e9e6ff;border-radius:6px;padding:4px 7px}
+button,input,select,textarea{font:inherit;color:inherit;border:0;background:none;min-width:0}
+button,summary,select{cursor:pointer}button{justify-content:center;font-weight:550;padding:8px 10px;color:var(--accent);border-radius:9px}
+button:hover{background:#eaf4ff}button:disabled{opacity:.45;cursor:default}
+section{margin-bottom:18px}nav,.units{display:flex;background:#e8eaf2;border-radius:12px;padding:4px;gap:2px}
+nav button,.units button{color:#63677b;padding:8px 21px}
+[aria-pressed=true]{background:white!important;box-shadow:0 1px 4px #2523421c;color:var(--accent)!important}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:20px;align-items:start}
+article,aside,dialog{background:white;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 5px 20px #28264e06}
+h2{font-size:18px;margin:0}small,footer{color:var(--gray);font-size:13px}
+.units{padding:3px;border-radius:10px;background:#f1f2f7}.units button{font:600 14px Arial;padding:6px 15px;border-radius:8px}
+.group{margin:20px 0 9px;font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.field,select,textarea{display:flex;align-items:center;gap:7px;border:1px solid #dcdeea;border-radius:12px;padding:0 13px;height:56px;color:var(--gray);background:#fbfcff;white-space:nowrap;min-width:0}
+input:not([type=checkbox]){width:100%;font:600 21px Arial;color:#17171a;outline:none;padding:0}
+.field:focus-within,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5849cf15;background:white;outline:none}
+select{font-size:16px;color:#24243e;width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:19px}.pair>label{min-width:0}.pair label>*{margin-top:7px}
+details{border-top:1px solid var(--line);margin-top:20px}summary{padding-top:16px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'⌄';color:var(--gray)}details[open] summary:after{transform:rotate(180deg)}
+details label{display:flex;align-items:center;gap:9px;margin-top:14px}input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#4134b8,#6e5dec);color:white;border-radius:21px 21px 0 0;margin:-26px -26px 15px;padding:26px}
+.hero svg{position:absolute;right:3%;top:8%;width:35%;height:84%}
+.hero strong{display:block;font:600 48px/1.38 Arial;letter-spacing:-1.5px;position:relative}
+.hero span{opacity:.88;font-size:13px}.fact{padding:10px 0;color:var(--gray)}.fact b{color:#202238;text-align:right}
+#bill{margin:10px 0 18px}#bill .fact{padding:5px 0}
+.primary{background:var(--accent);color:white;width:100%;height:44px;border-radius:12px}.primary:hover{background:#0059c7}
+footer{text-align:center;margin:20px 0 40px}dialog{width:min(420px,94vw);margin:auto;color:inherit}dialog::backdrop{background:#12133360}textarea{width:100%;height:105px;padding:12px;font-size:16px;white-space:pre-wrap;margin:14px 0}
+#records button{width:100%;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 4px;text-align:left}
+#mini{display:none}#msg,#error{color:#ac4810;font-size:13px;margin:6px 0}
+@media(max-width:800px){
+main{max-width:540px;padding:0 14px}header{height:58px;margin-bottom:12px}b.brand{font-size:17px;gap:6px}section{margin-bottom:12px}nav button{padding:7px 11px}section select{padding:0 6px;font-size:14px;max-width:118px;height:40px}
+.grid{grid-template-columns:1fr;gap:12px}article,aside{border-radius:17px;padding:15px}h2{font-size:16px}.group{margin:10px 0 6px}.fields{gap:6px}.field,select{padding:0 9px;height:47px;gap:5px;border-radius:10px}input:not([type=checkbox]){font-size:18px}.pair{margin-top:11px;gap:8px}.pair label>*{margin-top:4px}
+details{margin-top:12px}summary{padding-top:11px}.hero{margin:-15px -15px 7px;padding:15px 18px;border-radius:16px 16px 0 0}.hero strong{font-size:38px}.fact{padding:6px 0}button{padding:6px 7px}footer{margin-top:12px}
+#mini.active{display:flex;position:fixed;left:8px;right:8px;background:#006edc;color:white;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;box-shadow:0 2px 10px #28264e29;z-index:4;pointer-events:none}#mini b{font-size:clamp(12px,3.5vw,16px);text-align:center;width:100%;white-space:pre-wrap}
+}
+@media(max-width:370px){nav button{padding:7px}main{padding:0 8px}.field{padding:0 5px}em{display:none}}
+
+#guideBtn{background:#e3effe;margin-left:auto}
+#design{margin-top:16px}
+#guide{width:min(810px,96vw);max-height:90dvh;padding-top:0;overscroll-behavior:contain}
+.bar{position:sticky;top:0;background:white;z-index:2;padding:15px 0}
+#topics button{font-family:inherit;padding:8px}
+#alerts:not(:empty),.note{background:#edf6ff;border-radius:12px;color:#165589;padding:12px;margin:8px 0;line-height:1.75}
+#alerts .warn{color:#994410;font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:10px 0}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 6px}
+td:first-child,th:first-child{text-align:left}
+th{font-size:12px;color:var(--gray);font-weight:500}
+tr.here{color:#0065cc;background:#eaf4ff;font-weight:650}
+#design h3,#guide h3{margin:18px 0 6px;font-size:15px}
+#sources a{display:inline-block;color:var(--accent);margin:4px 12px 4px 0}
+#design button:not(.primary){background:#f1efff}
+#design .row{flex-wrap:wrap}
+#design .plan{padding:10px 0;border-bottom:1px solid var(--line)}
+#guide p{margin:8px 0}
+@media(max-width:800px){
+#guide{padding:0 12px 14px}#guideBtn{font-size:12px}header{gap:2px}#historyBtn svg{display:none}
+#topics button,#metric{font-size:12px;padding:8px 5px}
+td,th{padding:8px 3px;font-size:12px}
+#design{margin-top:12px}#design td:first-child,#reference td:first-child{max-width:90px}
+#design button{font-size:13px}
+}
+@media(max-width:360px){b.brand{font-size:14px}b.brand svg{width:23px}header button{padding:6px 4px}}
+
+body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+header{height:72px;margin:0 0 18px;border:none}
+b.brand{font-size:22px;letter-spacing:-.7px}
+#guideBtn,#historyBtn{border-radius:24px;background:white;color:var(--accent);padding:9px 15px}
+section{margin-bottom:10px}
+section h2{font-size:21px;letter-spacing:-.5px}
+section label{display:flex;align-items:center;gap:5px;color:var(--gray);font-size:13px}
+section select{width:auto;height:34px;font-size:14px;background:transparent;border:none;color:var(--accent);padding:0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;background:none;padding:0}
+nav button{display:block;position:relative;background:white;border-radius:20px;padding:17px 21px;text-align:left;color:#19191b;box-shadow:0 2px 6px #00000005;transition:background .16s}
+nav button span{display:block;font-size:16px;font-weight:600}
+nav button strong{display:inline-block;font-size:34px;letter-spacing:-1px;line-height:1.5;font-weight:650;margin-right:6px}
+nav button small{font-weight:500}
+nav button span[id]{display:inline;font-size:13px;color:var(--gray);font-weight:400;overflow-wrap:anywhere}
+nav button span[id^=basis]:after{content:' · '}
+nav button span[id^=basis]{display:inline}
+nav button small:after{content:' ';display:block}
+nav button[aria-pressed=true]{color:white!important;background:linear-gradient(130deg,#087efa,#0061db)!important;box-shadow:0 5px 12px #007aff24}
+nav button[aria-pressed=true]:after{content:'✓';position:absolute;right:16px;top:16px;color:#006de7;background:white;border-radius:50%;width:19px;height:19px;line-height:19px;font-size:12px;text-align:center}
+nav button[aria-pressed=true] span,nav button[aria-pressed=true] small{color:white}
+.grid{gap:16px;grid-template-columns:1.1fr 1fr;align-items:stretch}
+article,aside,dialog{border:0;border-radius:20px;box-shadow:0 2px 6px #00000004}
+.field,.pair select{background:#f5f5f7;border:1px solid transparent;height:50px}
+input:not([type=checkbox]){font-family:inherit;font-weight:550}
+.units{background:#ededf0}
+.units button[aria-pressed=true]{color:#111!important;box-shadow:0 1px 4px #0002}
+.hero{background:none;color:inherit;margin:0 0 10px;padding:0 0 14px;border-radius:0;border-bottom:1px solid var(--line)}
+.hero span{color:var(--gray);opacity:1;font-size:14px}
+.hero strong{font:650 39px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-1.3px}
+#alerts:not(:empty){padding:7px 0;display:flex;align-items:center;justify-content:space-between;background:none;color:var(--gray);gap:4px;line-height:1.5;font-size:13px;margin:0}
+#seeFees{padding:6px 0;white-space:nowrap}
+#design button:not(.primary){background:none}
+#design p{margin:8px 0;color:var(--gray)}
+#design p b{color:#232326;font-weight:550}
+#design details{margin-top:12px}
+#design summary{padding-top:10px}
+#save{border-radius:24px}
+#priceTitle{margin:0}
+.pair:has(#priceLabel[hidden]){grid-template-columns:1fr}
+@media(max-width:800px){
+header{height:58px;margin-bottom:4px}
+b.brand{font-size:18px}
+#guideBtn,#historyBtn{padding:7px 10px;font-size:12px}
+section h2{font-size:16px}
+section{margin-bottom:6px}
+nav{gap:7px;margin-bottom:12px}
+nav button{padding:10px 9px;border-radius:15px}
+nav button span{font-size:13px}
+nav button strong{display:block;font-size:clamp(17px,5.3vw,25px);line-height:1.35;margin:4px 0 0;letter-spacing:-.6px;overflow-wrap:anywhere}
+nav button small{font-size:11px}
+nav button span[id],nav button span[id^=basis]{display:block;font-size:11px;line-height:1.45}
+nav button span[id^=basis]:after{content:''}
+nav button[aria-pressed=true]:after{right:7px;top:12px;width:14px;height:14px;font-size:10px;line-height:14px}
+.grid{grid-template-columns:1fr;gap:12px}
+article,aside{border-radius:17px}
+.field,.pair select{height:44px}
+.hero{display:grid;grid-template-columns:1fr auto;margin-bottom:5px;padding-bottom:10px}
+.hero strong{grid-column:2;grid-row:1/3;align-self:center;font-size:27px}
+.hero span{font-size:12px}
+#caption{color:#191919;font-size:14px;font-weight:600}
+#design p{font-size:13px}
+}
+@media(max-width:360px){#guideBtn,#historyBtn{padding:7px}nav button{padding:10px 6px}nav button[aria-pressed=true]:after{display:none}b.brand{font-size:16px}}
+@media(min-width:801px){
+header{margin-bottom:4px}
+article,aside{padding:20px 24px}
+.hero{display:grid;grid-template-columns:1fr auto}
+.hero strong{grid-column:2;grid-row:1/3;align-self:center;font-size:34px}
+#caption{color:#191919;font-size:16px;font-weight:600}
+#design{padding:14px 24px}
+.group{margin-top:14px}
+}
+@media(max-width:360px){nav button span[id]{font-size:10px}}
+#metric{background:#eaf4ff;white-space:nowrap;border-radius:18px}
+#topics{width:100%}#topics button{flex:1}
+@media(max-width:360px){#guide .bar{gap:2px}#guide h2{font-size:14px}#guide td,#guide th{font-size:11px}}
+#guideTitle{min-width:0} #metric,#closeGuide{flex-shrink:0} #reference td{overflow-wrap:anywhere}
+
+main{max-width:1190px;padding-bottom:40px}
+.grid{grid-template-columns:minmax(330px, .93fr) minmax(480px,1.6fr);align-items:start;gap:20px}
+#inputs{position:sticky;top:16px}
+.version{margin-top:16px;color:var(--gray);font-size:13px}
+.version select,#guideSite{width:auto;height:38px;border:0;background:#f2f3f7;font-size:14px}
+#guideSite{width:100%;margin:0 0 10px}
+#comparison{background:#f1f7ff;border-radius:16px;padding:13px;margin:12px 0 15px}
+#comparison b{font-size:17px}#comparison small{display:block;margin-top:5px;color:#305880}
+#comparison .row{align-items:start}
+#comparison button{display:block;text-align:left;padding:0;color:#202531;font-size:13px}
+#comparison button span{display:block;color:#656b75;font-size:12px}
+.hint{display:block;line-height:1.65;margin-top:12px;font-size:12px}
+#listing{padding:0 0 8px;overflow:hidden}
+.top{padding:16px 20px}
+.line{display:grid;grid-template-columns:1.12fr 1.15fr .72fr .95fr 12px;gap:6px;align-items:center;width:100%;text-align:left;padding:0 18px;min-height:51px;border-radius:0;color:#161a23;font-weight:500;border-top:1px solid #edeef2}
+.line span:nth-child(2),.billweight{font-size:12px;color:#646976;overflow-wrap:anywhere}
+.line span:nth-child(4){text-align:right}
+.line i{color:#9ca1ad;font:20px Arial;text-align:right}
+.line strong{font-size:17px;letter-spacing:-.4px}
+.line small{font-size:11px;color:var(--gray)}
+.line[aria-expanded=true]{background:#e7f2ff;color:#026bcc}
+.line[aria-expanded=true] i{transform:rotate(90deg)}
+.line.partner{background-color:#f4f9ff}
+.headings{background:#f9f9fb;min-height:32px;font-size:12px;color:#727681}
+#detail{background:#f8faff;padding:12px 20px;box-shadow:inset 0 1px #deeaf9}
+#params{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+#params label{display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+#params select,#params input:not([type=checkbox]){width:auto;max-width:165px;background:white;height:36px;border:1px solid #dfe3ec;border-radius:9px;font-size:16px;padding:0 8px}
+#params input:not([type=checkbox]){width:95px}
+#facts{font-size:13px;line-height:1.8}
+#facts .row{padding:2px 0}
+#design{padding:0;margin-top:10px;border-top:1px solid #dde3ee}
+#design h2{font-size:15px}
+#filter,#listing .units button{font:500 13px inherit;padding:7px 10px}
+#listing .units button{font:500 13px -apple-system,BlinkMacSystemFont,sans-serif}
+#guideTitle{font-size:15px}
+#rows .line.changed strong{animation:blink 1.3s}
+@keyframes blink{from{color:#008446;background:#d1fce8}to{background:transparent}}
+@media(max-width:970px){main{padding:0 12px 28px}.grid{gap:12px;grid-template-columns:320px 1fr}#inputs{padding:15px}.line{padding:0 12px}}
+@media(max-width:800px){
+main{max-width:620px}.grid{grid-template-columns:1fr;gap:12px}#inputs{position:static}
+.line{grid-template-columns:1.16fr 1fr 1fr 9px;gap:4px;min-height:49px;font-size:13px;padding:0 11px}
+.line .billweight{display:none}.line span:nth-child(2){font-size:11px}.line strong{font-size:15px}
+.line small{display:block;font-size:10px;line-height:1.15}
+.top,#detail{padding:10px 12px}
+#comparison{margin:7px 0;padding:9px 12px}
+#comparison b{font-size:16px}
+.version{margin-top:8px}.version select{height:32px}
+#save{height:36px}.hint{font-size:11px;margin-top:7px}
+#listing .units button{padding:7px 8px}
+#inputs .group{margin:7px 0 4px}
+}
+@media(max-width:370px){.line{font-size:12px}.top h2{font-size:14px}#listing .units button{padding:6px;font-size:12px}}
+#dates{display:block;font-size:11px;margin-top:2px}
+.line.shift span:nth-child(2){color:#a95000;font-weight:600}
+.line.shift span:nth-child(2):before{content:'换档 · '}
+#comparison b{font-variant-numeric:tabular-nums}
+@media(max-width:370px){#comparison b{font-size:14px}.version select{padding:0 6px}}
+#library{width:min(540px,96vw);max-height:90dvh;padding:0 16px 18px;overscroll-behavior:contain}
+#librarySites h3{font-size:13px;font-weight:500;color:var(--gray);margin:12px 0 6px}
+#librarySites h3:first-child{margin-top:0}
+#librarySites div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#librarySites button{background:#f2f5fa;color:#172538;min-height:44px;font-size:14px;padding:6px 3px}
+#librarySites button:hover,#librarySites button:focus-visible{background:#e1efff;color:#0066d6}
+@media(max-width:360px){#librarySites button{font-size:12px}}
+#primaryQuote{width:100%;padding:15px;margin:12px 0;background:#edf5ff;justify-content:space-between;text-align:left;border-radius:15px}
+#primaryName{color:#162d48;font-size:14px}
+#primaryTier{display:block;font-size:12px;color:#496581;font-weight:400;margin-top:4px}
+#primaryAmount{font-size:clamp(21px,5vw,28px);letter-spacing:-.7px;line-height:1.2;overflow-wrap:anywhere}
+@media(max-width:800px){#primaryQuote{margin:9px 0;padding:12px}}
+b.brand svg{width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1265db1c)}
+
+#historyDialog{width:min(480px,95vw);max-height:85dvh;padding:0 16px 14px;overscroll-behavior:contain}
+.historyTop{position:sticky;top:0;background:white;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+#noteText,#findRecord{font:400 16px -apple-system,BlinkMacSystemFont,sans-serif;padding:12px;border:1px solid var(--line);background:#f5f5f7;border-radius:12px;margin:8px 0;appearance:none}
+#noteText:focus,#findRecord:focus{border-color:var(--accent);background:white}
+#limitHint{display:block;margin-bottom:12px}
+#records .entry{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#records button{border:0}
+#records .recall{display:grid;justify-content:stretch;gap:2px;color:inherit;overflow-wrap:anywhere}
+#records .recall small{font-weight:400}
+#records .editNote{width:auto;flex:none;padding:12px 6px;font-size:13px}
+#records p{text-align:center;color:var(--gray)}
+
+#prices{margin:12px 0 0;border-top:1px solid var(--line);width:100%;border-radius:0;padding:12px 0 4px;color:inherit}
+#priceMode{font-size:13px;color:var(--accent)}
+#sippGroup{margin:9px 0}
+#sippGroup button,#priceTabs button{font:500 13px -apple-system,BlinkMacSystemFont,sans-serif;padding:8px 12px}
+#exceptions button,#params .follow{font-size:12px;padding:5px}
+#priceDialog{padding:0 18px;width:min(456px,96vw);max-height:92dvh;overscroll-behavior:contain}
+#priceTabs button{flex:1}
+#priceInfo,#priceExceptions,#scenarioHint{font-size:12px;color:var(--gray)}
+#priceGroups label{display:grid;grid-template-columns:1fr 40px 102px;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:6px 0}
+#priceGroups input{padding:8px 9px;background:#f2f4f8;border:1px solid transparent;border-radius:10px;text-align:right;font-size:16px}
+#priceGroups input:focus{background:white;border-color:var(--accent)}
+#priceGroups small{font-size:12px}
+.applyFoot{position:sticky;bottom:0;padding:8px 0 15px;background:white}
+#priceExceptions:not(:empty){display:block;margin-bottom:6px}
+#scenarioHint{display:block;padding:0 16px 10px}
+#rows .line em{font:500 10px -apple-system,sans-serif;letter-spacing:0;color:#915114;background:#fff0db;padding:1px 4px;margin-left:3px;display:inline-block}
+#listing.compare .line{grid-template-columns:1.4fr 1fr 1fr .9fr 10px;gap:5px}
+#listing.compare .line span:not(:first-child){font-size:14px;font-weight:550;text-align:right;color:inherit}
+#listing.compare .line .billweight{display:block}
+#listing.compare .line span.gain{color:#007949}
+#listing.compare .line span.loss{color:#bc421e}
+#listing.compare .compareHead,#listing.compare .compareHead span:not(:first-child){font-size:12px;color:var(--gray);min-height:34px;background:#f9f9fb}
+#listing.compare .line small{display:block;font-size:11px}
+#listing.compare .line strong{font-size:inherit}
+#listing.compare #rows .line.shift span:nth-child(2):before{content:none}
+#params .follow{background:#e8f1ff}
+#scenarioDetail{background:#e6f1fc;border-radius:9px;padding:7px 10px;margin:6px 0}
+@media(max-width:800px){
+#listing.compare .line{grid-template-columns:1.4fr 1fr 1fr .86fr 7px;gap:2px;padding:4px 9px}
+#listing.compare .line span:not(:first-child){font-size:13px}
+#sippGroup button{padding:7px 10px}
+#prices{margin:8px 0 0;padding-top:8px}
+#inputs #sippGroup{margin:5px 0}
+}
+@media(max-width:360px){#listing.compare .line span{font-size:11px!important;overflow-wrap:anywhere}#sippGroup button{padding:7px}}
+#sippGroup .units{flex-shrink:0} #primaryAmount{font-variant-numeric:tabular-nums}
+#legacyLinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:22px 0}
+#legacyLinks a{color:var(--accent);text-decoration:none;padding:6px 0}
+</style>
+<main>
+<header><b class="brand"><!--brand-->全球配送费 </b><button id="guideBtn" aria-haspopup="dialog">规则库</button><button id="historyBtn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v5h5M2 8a8 8 0 1 1 1 7M10 5v6l4 2"/></svg>已保存</button></header>
+<form id="calc" autocomplete="off">
+<input type="hidden" name="market" value="US"><input type="hidden" name="dimensionUnit" value="cm"><input type="hidden" name="weightUnit" value="kg"><input type="checkbox" name="peakFulfillmentFees" hidden>
+<div class="grid">
+<article id="inputs">
+<div class="row"><h2>包装参数</h2><div class="row"><button id="pasteBtn">一行粘贴</button><button id="clearBtn" style="color:var(--gray)">清空</button></div></div>
+<div class="row group">包装尺寸<div class="units" data-name="dimensionUnit"><button value="cm">cm</button><button value="in">in</button></div></div>
+<div class="fields"><label class="field">长<input name="length" value="32.5"></label><label class="field">宽<input name="width" value="24"></label><label class="field">高<input name="height" value="12"></label></div>
+<div class="row group">包装重量<div class="units" data-name="weightUnit"><button value="kg">kg</button><button value="lb">lb</button><button value="oz">oz</button></div></div>
+<label class="field"><input name="weight" aria-label="包装重量" value="1.25"><span id="wu">kg</span></label>
+
+<button id="prices" class="row" aria-haspopup="dialog"><b>全球售价</b><span id="priceMode"></span></button>
+<input name="sippMode" type="hidden" value="off">
+<div class="row group" id="sippGroup">SIPP<div class="units" data-name="sippMode"><button value="off">未认证</button><button value="on">已认证</button><button value="compare">对比</button></div></div>
+<div class="row" id="exceptions" hidden><small id="overrideCount"></small><button id="resetAll">恢复全部跟随</button></div>
+<div class="row version"><span>美加 FBA · MCF<small id="dates"></small></span><select name="version" aria-label="美加费率"><option value="regular">2027 淡季</option><option value="peak">2026 旺季</option></select></div>
+<button id="primaryQuote" type="button" aria-live="polite"><span><b id="primaryName">美国 FBA · 单件配送费</b><small id="primaryTier"></small></span><strong id="primaryAmount">—</strong></button>
+<div class="row group" id="speedRow" hidden>一件代发<div class="units" data-name="speed"><button value="standard">标准</button><button value="fast">加急</button></div></div>
+<input name="speed" type="hidden" value="standard">
+<div id="comparison" hidden aria-live="polite"></div>
+<button class="primary" id="save">保存测算</button>
+<small class="hint">一单一件 · 本币计价 · 预设售价仅作示例<br>欧洲按 2027 本地配送。未计入仓、仓储、退货和低库存费。</small>
+</article>
+<aside id="listing">
+<div class="row top"><h2>单件费用</h2><div class="units" data-name="filter"><button value="all">全部</button><button value="ship">一件代发</button><button value="eu">欧洲</button></div></div>
+<input name="filter" type="hidden" value="all">
+<small id="scenarioHint" hidden></small>
+<div class="line headings"><span>站点 / 渠道</span><span>尺寸档位</span><span class="billweight">计费重</span><span>配送费</span><span></span></div>
+<div class="line compareHead" hidden><span>站点 / 币种</span><span>未认证</span><span>已认证</span><span>节省</span><span></span></div>
+<div id="rows"></div>
+<div id="detail" hidden>
+<div class="row"><b id="detailTitle"></b><button id="rules">包装规则 ›</button></div>
+<div id="params"></div>
+<div id="facts"></div><div id="alerts"></div>
+<div id="design" hidden></div>
+</div>
+</aside></div></form>
+<dialog id="priceDialog" aria-labelledby="priceHeading">
+<form id="priceForm">
+<div class="row bar"><h2 id="priceHeading">全球售价</h2><button type="button" id="cancelPrices">取消</button></div>
+<div class="units" id="priceTabs"><button type="button" value="standard">标准档</button><button type="button" value="low">低价档</button><button type="button" value="custom">自定义</button></div>
+<p id="priceInfo"></p>
+<div id="priceGroups"></div>
+<p><small>按各站点本币输入，欧洲和墨西哥含税。加拿大、MCF 和 MCS 无需售价。修改任意金额即切换为自定义。</small></p>
+<div class="applyFoot"><small id="priceExceptions"></small><button class="primary">应用全球售价</button></div>
+</form></dialog>
+<footer id="legacyLinks" hidden>
+<a href="/workspace/">原版工作台</a><a href="/na/?tab=profit">北美利润</a>
+<a href="/eu-uk/">欧洲及英国</a><a href="/au/">澳洲</a><a href="/walmart/">Walmart</a><a href="/changelog/">更新日志</a>
+</footer>
+<dialog id="library" aria-labelledby="libraryTitle">
+<div class="row bar"><h2 id="libraryTitle">包装规则库</h2><button id="closeLibrary">关闭</button></div>
+<div id="librarySites"></div>
+</dialog>
+<dialog id="guide"><div class="row bar"><h2 id="guideTitle">美国 2027 规则</h2><button id="metric"></button><button id="closeGuide">关闭</button></div>
+<select id="guideSite" aria-label="规则站点"></select><div class="row"><div class="units" id="topics"><button>尺寸分档</button><button>附加费</button><button>计费重量</button></div></div>
+<div id="reference"></div>
+<p id="usNote"><small>美国本地 FBA · 2027 年 1 月 15 日起的非旺季规则。公制重量显示至小数点后四位，临界值以英制原值为准。依据项目 2026 年 11 月 6 日核验记录，边界按当时官方计算器结果。链接可能需要登录。</small></p>
+<small id="localNote"></small><div id="sources"></div></dialog>
+<div id="mini"><b></b></div>
+<dialog id="pasteDialog"><div class="row"><h2>一行粘贴</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p>按长、宽、高、重量粘贴，支持 Excel 四个单元格。省略单位时沿用当前单位。</p><textarea aria-label="尺寸和重量" placeholder="32.5 × 24 × 12 cm 1250 g"></textarea><p id="error"></p><button class="primary" id="apply">填入并计算</button></dialog>
+<dialog id="historyDialog" aria-labelledby="historyTitle">
+<div class="historyTop"><div class="row"><h2 id="historyTitle">本机最近 30 条</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<input id="findRecord" type="search" aria-label="搜索测算记录" placeholder="搜索备注、站点或尺寸">
+<small>点击记录回填参数 · 仅保存在当前浏览器</small></div>
+<div id="records"></div></dialog>
+<dialog id="noteDialog" aria-labelledby="noteTitle">
+<form id="noteForm"><div class="row"><h2 id="noteTitle">保存测算</h2><button type="button" id="cancelNote">取消</button></div>
+<p id="noteSummary"></p>
+<label for="noteText">备注 <small>选填</small></label>
+<input id="noteText" autocomplete="off" placeholder="例如 SKU、客户名或包装方案" autofocus>
+<small id="limitHint"></small><button class="primary" id="confirmNote">保存</button></form>
+</dialog>
+</main><!--logic--></html>

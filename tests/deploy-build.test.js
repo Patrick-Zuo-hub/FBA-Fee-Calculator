@@ -18,7 +18,11 @@ test("deploy build creates a publishable dist without History exposure", () => {
   });
 
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.ok(fs.existsSync(path.join(distRoot, "index.html")));
+  const home = readDistFile("index.html");
+  assert.match(home, /全球配送费/);
+  assert.match(home, /href="\/workspace\/"/);
+  assert.match(readDistFile("workspace", "index.html"), /Marketplace Fee Studio/);
+  assert.equal(fs.existsSync(path.join(distRoot, "quick-preview")), false);
   assert.ok(fs.existsSync(path.join(distRoot, "assets", "site.css")));
   assert.ok(fs.existsSync(path.join(distRoot, "data", "versions.json")));
   assert.equal(fs.existsSync(path.join(distRoot, "History")), false);

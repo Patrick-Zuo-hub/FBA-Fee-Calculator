@@ -73,6 +73,17 @@ function buildDeploySite() {
   siteEntries.forEach(copySiteEntry);
   copyEmbeddedFiles();
   rewriteRouteEmbeds();
+
+  // Keep the previous dashboard and all regional profit calculators reachable.
+  const workspace = path.join(distRoot, "workspace");
+  fs.mkdirSync(workspace, { recursive: true });
+  fs.renameSync(path.join(distRoot, "index.html"), path.join(workspace, "index.html"));
+  const preview = path.join(root, "quick-preview");
+  const { execFileSync } = require("node:child_process");
+  for (const script of ["build.cjs", "check.cjs", "check-world.cjs"]) {
+    execFileSync(process.execPath, [path.join(preview, script)], { stdio: "inherit" });
+  }
+  fs.copyFileSync(path.join(preview, "index.html"), path.join(distRoot, "index.html"));
 }
 
 buildDeploySite();
