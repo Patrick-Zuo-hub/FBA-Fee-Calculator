@@ -38,14 +38,17 @@ test("deploy build creates a publishable dist without History exposure", () => {
     assert.equal(require("node:crypto").createHash("sha256").update(bytes).digest("hex"), digest);
   }
   assert.doesNotMatch(worker, /__RELEASE__|__OFFLINE_FILES__/);
-  assert.ok(home.includes('rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"'));
+  assert.ok(home.includes('rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"'));
   assert.ok(home.includes('rel="manifest" href="/assets/app/manifest.webmanifest"'));
+  const brand = fs.readFileSync(path.join(distRoot, "assets/app/icon-96.png")).toString("base64");
+  assert.ok(home.includes('src="data:image/png;base64,' + brand + '"'));
+  assert.ok(home.includes('href="data:image/png;base64,' + brand + '"'));
   const manifest = JSON.parse(readDistFile("assets/app/manifest.webmanifest"));
   assert.equal(manifest.display, "standalone");
   assert.equal(manifest.start_url, "/");
   for (const size of [180, 192, 512]) {
     const file = size === 180 ? "apple-touch-icon.png" :
-      "assets/app/" + manifest.icons.find(icon => icon.sizes === size + "x" + size).src;
+      "assets/app/" + manifest.icons.find(icon => icon.sizes === size + "x" + size).src.split("?")[0];
     const png = fs.readFileSync(path.join(distRoot, file));
     assert.equal(png.readUInt32BE(16), size);
     assert.equal(png.readUInt32BE(20), size);

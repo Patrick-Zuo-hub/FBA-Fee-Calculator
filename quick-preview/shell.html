@@ -1,12 +1,12 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/assets/app/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="全球配送费">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,BRAND_ICON"><title>全球配送费</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,BRAND_ICON"><title>全球配送费</title>
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f2f2f7;color:#17171a;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--accent:#006ee6;--line:#e5e5ea;--gray:#696970}
 main{max-width:1040px;padding:0 32px;margin:auto}header,section,.row,.units,button,summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -73,7 +73,7 @@ td,th{padding:8px 3px;font-size:12px}
 #design{margin-top:12px}#design td:first-child,#reference td:first-child{max-width:90px}
 #design button{font-size:13px}
 }
-@media(max-width:360px){b.brand{font-size:14px}b.brand svg{width:23px}header button{padding:6px 4px}}
+@media(max-width:360px){b.brand{font-size:14px}b.brand img{width:23px}header button{padding:6px 4px}}
 
 body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 header{height:72px;margin:0 0 18px;border:none}
@@ -223,7 +223,7 @@ main{max-width:620px}.grid{grid-template-columns:1fr;gap:12px}#inputs{position:s
 #primaryTier{display:block;font-size:12px;color:#496581;font-weight:400;margin-top:4px}
 #primaryAmount{font-size:clamp(21px,5vw,28px);letter-spacing:-.7px;line-height:1.2;overflow-wrap:anywhere}
 @media(max-width:800px){#primaryQuote{margin:9px 0;padding:12px}}
-b.brand svg{width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1265db1c)}
+b.brand img{border-radius:23%;width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1265db1c)}
 
 #historyDialog{width:min(480px,95vw);max-height:85dvh;padding:0 16px 14px;overscroll-behavior:contain}
 .historyTop{position:sticky;top:0;background:white;padding:14px 0 10px;border-bottom:1px solid var(--line)}
@@ -309,7 +309,7 @@ b.brand svg{width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1
 @media(max-width:390px){#appTabs button{font-size:12px}#appMenu{width:30px;height:30px}header{gap:4px}}
 </style>
 <main>
-<header><b class="brand"><!--brand-->全球配送费 </b><button id="guideBtn" aria-haspopup="dialog">规则库</button><button id="historyBtn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v5h5M2 8a8 8 0 1 1 1 7M10 5v6l4 2"/></svg>已保存</button><button id="appMenu" aria-label="版本、更新与分享" aria-haspopup="dialog">•••</button></header>
+<header><b class="brand"><img alt="" src="data:image/png;base64,BRAND_ICON">全球配送费 </b><button id="guideBtn" aria-haspopup="dialog">规则库</button><button id="historyBtn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v5h5M2 8a8 8 0 1 1 1 7M10 5v6l4 2"/></svg>已保存</button><button id="appMenu" aria-label="版本、更新与分享" aria-haspopup="dialog">•••</button></header>
 <div id="releaseNotice" role="status" class="row" hidden><span id="updateText">新版已下载</span><button id="applyRelease">立即更新</button></div>
 <form id="calc" autocomplete="off">
 <input type="hidden" name="market" value="US"><input type="hidden" name="dimensionUnit" value="cm"><input type="hidden" name="weightUnit" value="kg"><input type="checkbox" name="peakFulfillmentFees" hidden>
