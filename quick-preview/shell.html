@@ -1,5 +1,11 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/assets/app/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="全球配送费">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f2f2f7">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,BRAND_ICON"><title>全球配送费</title>
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f2f2f7;color:#17171a;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--accent:#006ee6;--line:#e5e5ea;--gray:#696970}
@@ -269,6 +275,9 @@ b.brand svg{width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1
 #sippGroup .units{flex-shrink:0} #primaryAmount{font-variant-numeric:tabular-nums}
 #legacyLinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:22px 0}
 #legacyLinks a{color:var(--accent);text-decoration:none;padding:6px 0}
+@media(display-mode:standalone){
+ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+}
 </style>
 <main>
 <header><b class="brand"><!--brand-->全球配送费 </b><button id="guideBtn" aria-haspopup="dialog">规则库</button><button id="historyBtn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v5h5M2 8a8 8 0 1 1 1 7M10 5v6l4 2"/></svg>已保存</button></header>

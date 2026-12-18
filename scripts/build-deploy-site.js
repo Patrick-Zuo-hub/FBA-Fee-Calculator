@@ -71,6 +71,7 @@ function buildDeploySite() {
   fs.mkdirSync(distRoot, { recursive: true });
 
   siteEntries.forEach(copySiteEntry);
+  fs.copyFileSync(path.join(distRoot, "assets/app/apple-touch-icon.png"), path.join(distRoot, "apple-touch-icon.png"));
   copyEmbeddedFiles();
   rewriteRouteEmbeds();
 

@@ -20,6 +20,18 @@ test("deploy build creates a publishable dist without History exposure", () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const home = readDistFile("index.html");
   assert.match(home, /全球配送费/);
+  assert.ok(home.includes('rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"'));
+  assert.ok(home.includes('rel="manifest" href="/assets/app/manifest.webmanifest"'));
+  const manifest = JSON.parse(readDistFile("assets/app/manifest.webmanifest"));
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.start_url, "/");
+  for (const size of [180, 192, 512]) {
+    const file = size === 180 ? "apple-touch-icon.png" :
+      "assets/app/" + manifest.icons.find(icon => icon.sizes === size + "x" + size).src;
+    const png = fs.readFileSync(path.join(distRoot, file));
+    assert.equal(png.readUInt32BE(16), size);
+    assert.equal(png.readUInt32BE(20), size);
+  }
   assert.match(home, /href="\/workspace\/"/);
   assert.match(readDistFile("workspace", "index.html"), /Marketplace Fee Studio/);
   assert.equal(fs.existsSync(path.join(distRoot, "quick-preview")), false);
