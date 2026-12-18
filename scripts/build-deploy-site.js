@@ -84,7 +84,16 @@ function buildDeploySite() {
   for (const script of ["build.cjs", "check.cjs", "check-world.cjs"]) {
     execFileSync(process.execPath, [path.join(preview, script)], { stdio: "inherit" });
   }
-  fs.copyFileSync(path.join(preview, "index.html"), path.join(distRoot, "index.html"));
+  const source = name => fs.readFileSync(path.join(preview, name), "utf8");
+  const hash = data => require("node:crypto").createHash("sha256").update(data).digest("hex");
+  const home = source("index.html").replace("</html>", () => "<script>\n" + source("offline-client.js") + "\n</script></html>");
+  fs.writeFileSync(path.join(distRoot, "index.html"), home);
+  const files = { "/": hash(home) };
+  for (const file of ["apple-touch-icon.png", "assets/app/manifest.webmanifest", "assets/app/icon-192.png", "assets/app/icon-512.png"]) {
+    files["/" + file] = hash(fs.readFileSync(path.join(distRoot, file)));
+  }
+  const worker = source("offline-worker.js").replace("__OFFLINE_FILES__", JSON.stringify(files));
+  fs.writeFileSync(path.join(distRoot, "sw.js"), worker.replace("__RELEASE__", hash(worker)));
 }
 
 buildDeploySite();

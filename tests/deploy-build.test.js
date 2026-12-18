@@ -20,6 +20,17 @@ test("deploy build creates a publishable dist without History exposure", () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const home = readDistFile("index.html");
   assert.match(home, /全球配送费/);
+  assert.ok(home.includes("worker.register('/sw.js'"));
+  const worker = readDistFile("sw.js");
+  const digests = JSON.parse(worker.match(/const files = (.*);/)[1]);
+  assert.deepEqual(Object.keys(digests).sort(), [
+    "/", "/apple-touch-icon.png", "/assets/app/icon-192.png", "/assets/app/icon-512.png", "/assets/app/manifest.webmanifest"
+  ]);
+  for (const [url, digest] of Object.entries(digests)) {
+    const bytes = fs.readFileSync(path.join(distRoot, url === "/" ? "index.html" : url));
+    assert.equal(require("node:crypto").createHash("sha256").update(bytes).digest("hex"), digest);
+  }
+  assert.doesNotMatch(worker, /__RELEASE__|__OFFLINE_FILES__/);
   assert.ok(home.includes('rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"'));
   assert.ok(home.includes('rel="manifest" href="/assets/app/manifest.webmanifest"'));
   const manifest = JSON.parse(readDistFile("assets/app/manifest.webmanifest"));

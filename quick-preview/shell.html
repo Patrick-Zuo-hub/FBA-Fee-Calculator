@@ -278,9 +278,13 @@ b.brand svg{width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1
 @media(display-mode:standalone){
  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 }
+#offlineState{display:block;color:#397461;font-size:12px;margin-top:6px}
+#releaseNotice{position:sticky;top:env(safe-area-inset-top,0px);background:#e0eeff;color:#164276;border-radius:14px;padding:5px 12px;margin-bottom:10px;z-index:5}
+#applyRelease{flex:none}
 </style>
 <main>
 <header><b class="brand"><!--brand-->全球配送费 </b><button id="guideBtn" aria-haspopup="dialog">规则库</button><button id="historyBtn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v5h5M2 8a8 8 0 1 1 1 7M10 5v6l4 2"/></svg>已保存</button></header>
+<div id="releaseNotice" role="status" class="row" hidden>新版已下载，可更新应用和费率<button id="applyRelease">立即更新</button></div>
 <form id="calc" autocomplete="off">
 <input type="hidden" name="market" value="US"><input type="hidden" name="dimensionUnit" value="cm"><input type="hidden" name="weightUnit" value="kg"><input type="checkbox" name="peakFulfillmentFees" hidden>
 <div class="grid">
@@ -302,6 +306,7 @@ b.brand svg{width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1
 <div id="comparison" hidden aria-live="polite"></div>
 <button class="primary" id="save">保存测算</button>
 <small class="hint">一单一件 · 本币计价 · 预设售价仅作示例<br>欧洲按 2027 本地配送。未计入仓、仓储、退货和低库存费。</small>
+<small id="offlineState" role="status"></small>
 </article>
 <aside id="listing">
 <div class="row top"><h2>单件费用</h2><div class="units" data-name="filter"><button value="all">全部</button><button value="ship">一件代发</button><button value="eu">欧洲</button></div></div>
