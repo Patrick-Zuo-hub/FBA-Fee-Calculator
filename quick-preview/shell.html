@@ -281,10 +281,36 @@ b.brand svg{width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1
 #offlineState{display:block;color:#397461;font-size:12px;margin-top:6px}
 #releaseNotice{position:sticky;top:env(safe-area-inset-top,0px);background:#e0eeff;color:#164276;border-radius:14px;padding:5px 12px;margin-bottom:10px;z-index:5}
 #applyRelease{flex:none}
+
+#appMenu{padding:0;width:36px;height:36px;background:white;border-radius:50%;letter-spacing:1px;font-size:14px}
+.appLinks{margin-top:8px;gap:4px;flex-wrap:wrap}
+.appLinks button{font-size:12px;padding:8px 3px}
+.appLinks #offlineState{margin:0 auto 0 0}
+#aboutApp{width:min(460px,96vw);padding:0 18px 22px;max-height:90dvh;overscroll-behavior:contain}
+#aboutApp .bar{padding:12px 0}
+#appTabs{width:100%;margin-top:8px}
+#appTabs button{font:500 14px -apple-system,BlinkMacSystemFont,sans-serif;padding:9px 0;flex:1}
+.releaseCard{background:#f4f6fa;padding:6px 14px;border-radius:16px;margin:2px 0 15px}
+.releaseCard .row{padding:10px 0}
+.releaseCard .row+.row{border-top:1px solid var(--line)}
+#cacheLabel{color:#13724f;font-size:13px}
+#aboutApp h3{font-size:16px;margin:16px 0 6px}
+#aboutApp p{margin:6px 0 12px;color:#494f5b;line-height:1.6}
+#checkStatus,#shareResult{text-align:center;display:block;font-size:13px}
+#releaseList article{box-shadow:none;padding:12px 0}
+#releaseList article+article{border-top:1px solid var(--line);border-radius:0}
+#releaseList ul{margin:8px 0;padding-left:19px}
+#releaseList li{margin-bottom:9px;line-height:1.65}
+#releaseList b{color:var(--accent)}
+#installCode svg{display:block;width:185px;margin:auto}
+#sharePane>p:first-of-type{text-align:center}
+#sharePane #appUrl{font:13px -apple-system,sans-serif;margin:12px 0;text-align:center}
+#copyLink{background:#e8f2ff;color:var(--accent)}
+@media(max-width:390px){#appTabs button{font-size:12px}#appMenu{width:30px;height:30px}header{gap:4px}}
 </style>
 <main>
-<header><b class="brand"><!--brand-->全球配送费 </b><button id="guideBtn" aria-haspopup="dialog">规则库</button><button id="historyBtn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v5h5M2 8a8 8 0 1 1 1 7M10 5v6l4 2"/></svg>已保存</button></header>
-<div id="releaseNotice" role="status" class="row" hidden>新版已下载，可更新应用和费率<button id="applyRelease">立即更新</button></div>
+<header><b class="brand"><!--brand-->全球配送费 </b><button id="guideBtn" aria-haspopup="dialog">规则库</button><button id="historyBtn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v5h5M2 8a8 8 0 1 1 1 7M10 5v6l4 2"/></svg>已保存</button><button id="appMenu" aria-label="版本、更新与分享" aria-haspopup="dialog">•••</button></header>
+<div id="releaseNotice" role="status" class="row" hidden><span id="updateText">新版已下载</span><button id="applyRelease">立即更新</button></div>
 <form id="calc" autocomplete="off">
 <input type="hidden" name="market" value="US"><input type="hidden" name="dimensionUnit" value="cm"><input type="hidden" name="weightUnit" value="kg"><input type="checkbox" name="peakFulfillmentFees" hidden>
 <div class="grid">
@@ -306,7 +332,7 @@ b.brand svg{width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1
 <div id="comparison" hidden aria-live="polite"></div>
 <button class="primary" id="save">保存测算</button>
 <small class="hint">一单一件 · 本币计价 · 预设售价仅作示例<br>欧洲按 2027 本地配送。未计入仓、仓储、退货和低库存费。</small>
-<small id="offlineState" role="status"></small>
+<div class="row appLinks"><small id="offlineState" role="status"></small><button id="showLog">更新日志</button><button id="shareShortcut">分享安装</button></div>
 </article>
 <aside id="listing">
 <div class="row top"><h2>单件费用</h2><div class="units" data-name="filter"><button value="all">全部</button><button value="ship">一件代发</button><button value="eu">欧洲</button></div></div>
@@ -333,8 +359,38 @@ b.brand svg{width:1.66em;height:1.66em;flex:none;filter:drop-shadow(0 2px 2px #1
 </form></dialog>
 <footer id="legacyLinks" hidden>
 <a href="/workspace/">原版工作台</a><a href="/na/?tab=profit">北美利润</a>
-<a href="/eu-uk/">欧洲及英国</a><a href="/au/">澳洲</a><a href="/walmart/">Walmart</a><a href="/changelog/">更新日志</a>
+<a href="/eu-uk/">欧洲及英国</a><a href="/au/">澳洲</a><a href="/walmart/">Walmart</a>
 </footer>
+<dialog id="aboutApp" aria-labelledby="aboutTitle">
+<div class="bar"><div class="row"><h2 id="aboutTitle">全球配送费</h2><button id="closeApp">完成</button></div>
+<div class="units" id="appTabs"><button id="showInfo">版本与更新</button><button id="logTab">更新日志</button><button id="showShare">分享安装</button></div></div>
+<div id="infoPane">
+<div class="releaseCard">
+<div class="row">应用版本<b id="appNumber"></b></div>
+<div class="row">费率版本<b id="rateNumber"></b></div>
+<div class="row">费率表更新于<b id="rateDate"></b></div>
+<div class="row">当前状态<b id="cacheLabel"></b></div>
+</div>
+<button class="primary" id="checkNow" disabled>检查更新</button>
+<button class="primary" id="updateNow" hidden>立即更新</button>
+<p id="checkStatus" role="status">联网后自动检查，也可以手动检查。</p>
+<h3>这次测算用哪套费率？</h3>
+<div id="rateInfo"></div>
+<small>上面是本机费率表的版本和更新日期。实际收费按各站点的生效日期和所选费率计算。</small>
+</div>
+<div id="releaseList" hidden></div>
+<div id="sharePane" hidden>
+<div id="installCode"><!--installQR--></div>
+<p>扫码打开全球配送费</p>
+<div class="row"><button id="shareLink" class="primary">分享链接</button><button class="primary" id="copyLink">复制链接</button></div>
+<input readonly id="appUrl" aria-label="安装网址" value="https://fba-fee-calculator.vercel.app/">
+<small id="shareResult" role="status">只分享工具网址，不包含你的测算记录。</small>
+<h3>添加到主屏幕</h3>
+<p><b>iPhone / iPad</b>　用 Safari 打开，点「分享」→「添加到主屏幕」，开启「作为网页 App 打开」。</p>
+<p><b>Android</b>　用 Chrome 打开，在菜单中选「添加到主屏幕」→「安装」。</p>
+<p><b>电脑</b>　使用 Chrome 菜单里的「将网页安装为应用」，或在 Mac 的 Safari 里点「文件」→「添加到程序坞」。</p>
+</div>
+</dialog>
 <dialog id="library" aria-labelledby="libraryTitle">
 <div class="row bar"><h2 id="libraryTitle">包装规则库</h2><button id="closeLibrary">关闭</button></div>
 <div id="librarySites"></div>

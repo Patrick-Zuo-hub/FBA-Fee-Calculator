@@ -27,4 +27,7 @@ const scripts=['../History/fba-surcharge-rules.js',null,'guide.js','../History/f
  return '<script>\n'+code+'\n</script>';
 }).join('\n');
 const mark=read('mark.svg').trim();
-fs.writeFileSync('index.html',read('shell.html').replace('<!--brand-->',mark).replace('BRAND_ICON',Buffer.from(mark).toString('base64')).replace('<!--logic-->',()=>scripts));
+const releases=JSON.parse(read('app-releases.json'));
+const rates=JSON.parse(read('rate-release.json'));
+const about=read('about.js').replace('__APP_RELEASES__',()=>JSON.stringify(releases)).replace('__RATE_RELEASE__',()=>JSON.stringify(rates));
+fs.writeFileSync('index.html',read('shell.html').replace('<!--brand-->',mark).replace('BRAND_ICON',Buffer.from(mark).toString('base64')).replace('<!--installQR-->',()=>read('install-qr.svg')).replace('<!--logic-->',()=>scripts.replace(/<\/script>$/,()=>about+'\n</script>')));

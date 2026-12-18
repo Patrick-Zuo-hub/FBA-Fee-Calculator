@@ -21,6 +21,13 @@ test("deploy build creates a publishable dist without History exposure", () => {
   const home = readDistFile("index.html");
   assert.match(home, /全球配送费/);
   assert.ok(home.includes("worker.register('/sw.js'"));
+  for (const file of ["app-releases.json", "rate-release.json"]) {
+    const data = require("../quick-preview/" + file);
+    assert.ok(home.includes(JSON.stringify(data)));
+  }
+  assert.match(home, /id="installCode">\s*<svg/);
+  assert.match(home, /id="checkNow"/);
+  assert.doesNotMatch(home, /href="\/changelog\/"/);
   const worker = readDistFile("sw.js");
   const digests = JSON.parse(worker.match(/const files = (.*);/)[1]);
   assert.deepEqual(Object.keys(digests).sort(), [
